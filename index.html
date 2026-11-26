@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stock Investment Calculator</title>
+<style>
+:root{--ink:#172435;--muted:#657488;--line:#e1e8ef;--paper:#fff;--wash:#f4f7fb;--navy:#173b63;--blue:#2473c8;--teal:#118477;--red:#b84448;--gold:#a86b13;--shadow:0 10px 30px rgba(28,54,82,.07);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--wash)}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background:linear-gradient(180deg,#f7faff 0,#f3f6fa 260px);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:0 auto;padding:34px 22px 54px}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:750;letter-spacing:.02em;color:#34516f}.brand-mark{height:36px;width:36px;border-radius:11px;background:#e1efff;display:grid;place-items:center;color:var(--blue)}.brand-mark svg{width:21px;height:21px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 9px}h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.045em;line-height:1.08;margin:0;color:#132b46}.intro{color:var(--muted);font-size:15px;line-height:1.6;max-width:720px;margin:13px 0 0}.header-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.button{border:1px solid var(--line);background:#fff;color:#29415c;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 1px 2px rgba(25,45,65,.03);transition:.15s}.button:hover{border-color:#aac2da;transform:translateY(-1px)}.button.primary{background:var(--navy);border-color:var(--navy);color:white}.button.danger{color:var(--red);background:#fff;border-color:#f0d9da}.button.small{padding:8px 11px;font-size:12px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.section{margin-top:23px}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:13px}.section-head h2{font-size:18px;letter-spacing:-.02em;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:5px 0 0}.settings{padding:19px 21px}.settings-grid{display:grid;grid-template-columns:1.1fr 1.1fr 1.15fr .9fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label,.field-label{font-size:12px;font-weight:700;color:#42556b}.field input,.field select{height:41px;min-width:0;width:100%;border:1px solid #d8e1ea;border-radius:9px;background:#fff;padding:0 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#5793ce;box-shadow:0 0 0 3px rgba(36,115,200,.12)}.hint{font-size:11px;color:var(--muted);line-height:1.35}.stocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.stock-card{padding:17px 18px 18px;position:relative}.stock-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.stock-ident{display:flex;gap:9px;align-items:center;min-width:0}.stock-icon{width:32px;height:32px;border-radius:10px;background:#eaf3fc;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}.stock-title{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stock-sub{font-size:11px;color:var(--muted);margin-top:2px}.stock-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stock-fields .wide{grid-column:1/-1}.schedule{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:11px;background:#f7f9fc;border:1px solid #edf1f5;border-radius:11px}.schedule .field{gap:5px}.schedule .field label{font-size:11px}.schedule input,.schedule select{height:36px;padding:0 8px;font-size:13px}.schedule-heading{grid-column:1/-1;font-size:11px;font-weight:750;color:#51677f;letter-spacing:.03em}.stock-actions{display:flex;align-items:center;justify-content:space-between;margin-top:13px}.recurring-note{font-size:11px;color:var(--muted)}.remove{border:0;background:transparent;color:#9a5053;font-size:12px;font-weight:700;padding:6px 2px}.remove:hover{text-decoration:underline}.notice{border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.45;margin-top:13px}.notice.error{background:#fff1f1;border:1px solid #f2caca;color:#8f282d}.notice[hidden]{display:none}.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:16px 17px}.metric-label{font-size:12px;font-weight:700;color:var(--muted)}.metric-value{font-size:clamp(20px,2.5vw,27px);letter-spacing:-.04em;font-weight:780;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric-note{font-size:11px;color:var(--muted);margin-top:5px}.gain-positive{color:var(--teal)}.gain-negative{color:var(--red)}.result-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.subpanel{padding:18px}.subpanel h3{font-size:15px;margin:0 0 13px;letter-spacing:-.01em}.chart-wrap{width:100%;overflow:hidden}.chart-wrap svg{width:100%;height:auto;display:block;min-height:230px}.chart-legend{display:flex;gap:16px;flex-wrap:wrap;color:#52657a;font-size:11px;margin-top:4px}.legend-item{display:flex;align-items:center;gap:6px}.swatch{width:18px;height:3px;border-radius:3px;background:var(--blue)}.swatch.invested{background:var(--teal);border-top:1px dashed var(--teal)}.table-wrap{overflow-x:auto}.data-table{border-collapse:collapse;width:100%;font-size:12px;text-align:right;white-space:nowrap}.data-table th{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#718197;font-weight:750;padding:9px 8px;border-bottom:1px solid var(--line)}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table td{padding:10px 8px;border-bottom:1px solid #edf1f5}.data-table tr:last-child td{border-bottom:0}.stock-name-cell{font-weight:700;color:#253b53}.empty-state{color:var(--muted);font-size:13px;text-align:center;padding:26px 10px}.method{padding:19px 21px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.method h2{font-size:16px;margin:0 0 9px}.method p,.method li{font-size:12px;color:#55677b;line-height:1.55}.method p{margin:0 0 8px}.method ul{margin:7px 0 0;padding-left:18px}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#284b6d;background:#f2f7fc;border:1px solid #e1edf7;padding:10px 12px;border-radius:9px;display:inline-block;margin:3px 0 9px}.risk{border-left:3px solid #e6b75a;padding:2px 0 2px 13px}.footer{margin:19px 0 0;text-align:center;font-size:11px;color:#8190a0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:820px){.settings-grid{grid-template-columns:repeat(2,1fr)}.result-layout{grid-template-columns:1fr}.stocks{grid-template-columns:1fr}.method{grid-template-columns:1fr;gap:14px}}
+@media(max-width:560px){.shell{padding:22px 14px 36px}.topline{align-items:flex-start;flex-direction:column}.header-actions{justify-content:flex-start;width:100%}.settings{padding:15px}.settings-grid{grid-template-columns:1fr 1fr;gap:11px}.stock-card{padding:14px}.schedule{grid-template-columns:1fr 1fr}.schedule .field:last-child{grid-column:1/-1}.results-grid{grid-template-columns:1fr 1fr;gap:9px}.metric{padding:13px}.metric-value{font-size:19px}.section-head{align-items:flex-start}.data-table th,.data-table td{padding:9px 6px}.method{padding:16px}}
+@media print{body{background:#fff}.shell{max-width:none;padding:0}.header-actions,.remove,.stock-actions .remove,.button{display:none!important}.panel{box-shadow:none;break-inside:avoid}.stock-card{break-inside:avoid}.section{margin-top:14px}.notice{display:none!important}.stocks{grid-template-columns:repeat(2,1fr)}.result-layout{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topline">
+    <div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9 12l3.5 3.5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>INVESTMENT PLANNER</div>
+      <p class="eyebrow" style="margin-top:23px">A clear view of the long game</p>
+      <h1>Stock investment calculator</h1>
+      <p class="intro">Explore how a starting investment and regular contributions could grow across a portfolio. Adjust the assumptions to compare scenarios—not to predict market results.</p>
+    </div>
+    <div class="header-actions" aria-label="Calculator actions">
+      <button type="button" class="button" id="resetBtn">Reset examples</button>
+      <button type="button" class="button" id="csvBtn">Export CSV</button>
+      <button type="button" class="button primary" id="printBtn">Print</button>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="projection-title">
+    <div class="section-head"><div><h2 id="projection-title">Projection settings</h2><p>Choose a horizon and display currency for the whole portfolio.</p></div></div>
+    <div class="panel settings">
+      <div class="settings-grid">
+        <div class="field"><label for="years">Projection years</label><input id="years" type="number" min="0" max="50" step="1" value="10" inputmode="numeric"><span class="hint">Whole years, up to 50.</span></div>
+        <div class="field"><label for="extraMonths">Extra months</label><input id="extraMonths" type="number" min="0" max="11" step="1" value="0" inputmode="numeric"><span class="hint">Adds a partial year to the horizon.</span></div>
+        <div class="field"><label for="currency">Display currency</label><select id="currency"><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="CHF">CHF — Swiss Franc</option><option value="GBP">GBP — Pound Sterling</option></select><span class="hint">Formatting only; amounts are not converted.</span></div>
+        <div class="field"><label for="horizonLabel">Total horizon</label><input id="horizonLabel" type="text" value="10 years" readonly aria-live="polite"><span class="hint">Monthly compounding steps.</span></div>
+      </div>
+      <div id="globalError" class="notice error" role="alert" hidden></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stocks-title">
+    <div class="section-head"><div><h2 id="stocks-title">Your stocks</h2><p>Annual return is an assumption. Contributions are made at the end of scheduled months.</p></div><button type="button" class="button primary" id="addBtn">+ Add stock</button></div>
+    <div id="stocks" class="stocks" aria-live="polite"></div>
+    <div id="stockError" class="notice error" role="alert" hidden></div>
+  </section>
+
+  <section class="section" aria-labelledby="results-title">
+    <div class="section-head"><div><h2 id="results-title">Projected portfolio</h2><p id="resultsSub">A deterministic scenario based on your inputs.</p></div></div>
+    <div class="results-grid" aria-live="polite">
+      <article class="panel metric"><div class="metric-label">Projected ending value</div><div class="metric-value" id="totalValue">—</div><div class="metric-note">Portfolio value at the end of the horizon</div></article>
+      <article class="panel metric"><div class="metric-label">Total invested</div><div class="metric-value" id="totalInvested">—</div><div class="metric-note">Initial amounts plus scheduled contributions</div></article>
+      <article class="panel metric"><div class="metric-label">Projected gain / loss</div><div class="metric-value" id="totalGain">—</div><div class="metric-note">Ending value minus total invested</div></article>
+      <article class="panel metric"><div class="metric-label">Simple ROI</div><div class="metric-value" id="totalRoi">—</div><div class="metric-note">Not annualized; recurring cash flows affect interpretation</div></article>
+    </div>
+    <div class="result-layout section">
+      <article class="panel subpanel"><h3>Portfolio value over time</h3><div class="chart-wrap" id="chart" aria-live="polite"></div><div class="chart-legend"><span class="legend-item"><i class="swatch" aria-hidden="true"></i>Portfolio balance</span><span class="legend-item"><i class="swatch invested" aria-hidden="true"></i>Cumulative invested</span></div></article>
+      <article class="panel subpanel"><h3>Per-stock summary</h3><div class="table-wrap" id="stockSummary"></div></article>
+    </div>
+    <article class="panel subpanel section"><h3>Annual breakdown</h3><p class="hint" style="margin:0 0 10px">Values are shown at each year-end; a final partial year is included when applicable.</p><div class="table-wrap" id="annualSummary"></div></article>
+  </section>
+
+  <section class="section panel method" aria-labelledby="method-title">
+    <div><h2 id="method-title">How this estimate works</h2><p>Each annual effective total-return assumption is converted to an equivalent monthly rate. For every month, the existing balance grows first; a scheduled contribution is then added at that month’s end. Initial investments enter at month 0.</p><div class="formula">Monthly growth factor = (1 + annual return)^(1/12)</div><p>A contribution schedule starts in its selected month, repeats every 1, 3, or 12 months, and includes the final contribution month when it lands on the chosen interval. Dates are month numbers from the start of the projection.</p><p>Simple ROI = (projected ending value − total invested) ÷ total invested × 100. ROI is N/A when nothing is invested. This is not an annualized or time-weighted return.</p></div>
+    <div class="risk"><h2>Important assumptions &amp; risk</h2><ul><li>Returns are fixed, deterministic assumptions—not a prediction or guarantee. They may be negative but must be greater than −100%.</li><li>If your assumed total return includes dividends, this model treats them as reinvested.</li><li>Taxes, fees, inflation, price volatility, and changing returns are excluded. Display currency changes formatting only, not currency conversion.</li><li>Actual investments can lose value, including the full amount invested. Consider your goals and risk tolerance; seek qualified advice when appropriate.</li></ul></div>
+  </section>
+  <p class="footer">For illustration and education only. This calculator does not provide investment advice.</p>
+</main>
+<script>
+'use strict';
+(function(){
+  const $=id=>document.getElementById(id), stocksEl=$('stocks');
+  const frequencyNames={monthly:'Monthly',quarterly:'Quarterly',yearly:'Yearly'};
+  let nextId=1;
+  const examples=[
+    {name:'Apple Inc.',ticker:'AAPL',rate:8,initial:5000,recurring:200,frequency:'monthly',start:1,end:120},
+    {name:'Microsoft Corp.',ticker:'MSFT',rate:7,initial:3500,recurring:300,frequency:'quarterly',start:1,end:120},
+    {name:'Coca-Cola Co.',ticker:'KO',rate:4,initial:2500,recurring:500,frequency:'yearly',start:1,end:10}
+  ];
+  function makeField(labelText,key,value,type='number',opts={}){
+    const wrap=document.createElement('div'); wrap.className='field'+(opts.wide?' wide':'');
+    const label=document.createElement('label'); const input=document.createElement(type==='select'?'select':'input');
+    const id='field-'+key+'-'+nextId+'-'+Math.random().toString(36).slice(2,7); label.htmlFor=id; label.textContent=labelText; input.id=id; input.dataset.key=key;
+    if(type==='select'){
+      for(const [v,text] of [['monthly','Monthly'],['quarterly','Quarterly'],['yearly','Yearly']]){const option=document.createElement('option');option.value=v;option.textContent=text;input.appendChild(option)}
+      input.value=value;
+    }else{input.type=type;input.step=opts.step||'any';input.value=String(value);input.inputMode=type==='number'?'decimal':'text';if(opts.min!==undefined)input.min=String(opts.min);}
+    wrap.append(label,input); if(opts.hint){const hint=document.createElement('span');hint.className='hint';hint.textContent=opts.hint;wrap.appendChild(hint)} return wrap;
+  }
+  function addStock(data={name:'',ticker:'',rate:6,initial:0,recurring:0,frequency:'monthly',start:1,end:1}){
+    const card=document.createElement('article');card.className='panel stock-card';card.dataset.stockId=String(nextId++);
+    const top=document.createElement('div');top.className='stock-top';const ident=document.createElement('div');ident.className='stock-ident';
+    const icon=document.createElement('span');icon.className='stock-icon';icon.setAttribute('aria-hidden','true');icon.textContent=(data.ticker||data.name||'S').trim().slice(0,1).toUpperCase();
+    const labels=document.createElement('div');labels.style.minWidth='0';const title=document.createElement('div');title.className='stock-title';title.textContent=data.name||'New stock';const sub=document.createElement('div');sub.className='stock-sub';sub.textContent=data.ticker||'Ticker not set';labels.append(title,sub);ident.append(icon,labels);top.appendChild(ident);
+    const fields=document.createElement('div');fields.className='stock-fields';
+    fields.append(makeField('Stock name','name',data.name,'text',{wide:true}),makeField('Ticker / symbol','ticker',data.ticker,'text'),makeField('Expected annual effective return (%)','rate',data.rate,'number',{hint:'Must be greater than −100%.',step:'any',min:'-99.999999'}),makeField('Initial investment','initial',data.initial,'number',{hint:'Invested at month 0.',min:0}),makeField('Recurring contribution','recurring',data.recurring,'number',{hint:'May be zero.',min:0}));
+    const schedule=document.createElement('div');schedule.className='schedule wide';const scheduleTitle=document.createElement('div');scheduleTitle.className='schedule-heading';scheduleTitle.textContent='Contribution schedule';schedule.appendChild(scheduleTitle);
+    schedule.append(makeField('Frequency','frequency',data.frequency,'select'),makeField('Start month','start',data.start,'number',{min:1,step:1}),makeField('Final contribution month','end',data.end,'number',{min:1,step:1}));fields.appendChild(schedule);
+    const actions=document.createElement('div');actions.className='stock-actions';const note=document.createElement('span');note.className='recurring-note';note.textContent='Schedule is ignored when recurring contribution is 0.';const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='Delete stock';remove.setAttribute('aria-label','Delete '+(data.name||'stock'));remove.addEventListener('click',()=>{card.remove();recalculate()});actions.append(note,remove);card.append(top,fields,actions);stocksEl.appendChild(card);
+    card.addEventListener('input',()=>{const n=card.querySelector('[data-key="name"]'),t=card.querySelector('[data-key="ticker"]');title.textContent=n.value.trim()||'New stock';sub.textContent=t.value.trim()||'Ticker not set';icon.textContent=(t.value.trim()||n.value.trim()||'S').slice(0,1).toUpperCase();remove.setAttribute('aria-label','Delete '+(n.value.trim()||'stock'));recalculate()});
+    card.addEventListener('change',recalculate);recalculate();
+  }
+  function readGlobal(){
+    const yearsText=$('years').value.trim(),monthsText=$('extraMonths').value.trim();
+    if(!yearsText||!monthsText)return {error:'Enter whole numbers for projection years and extra months.'};
+    const years=Number(yearsText),extra=Number(monthsText);
+    if(!Number.isInteger(years)||years<0||years>50)return {error:'Projection years must be a whole number from 0 to 50.'};
+    if(!Number.isInteger(extra)||extra<0||extra>11)return {error:'Extra months must be a whole number from 0 to 11.'};
+    if(years===50&&extra>0)return {error:'The maximum projection horizon is 50 years.'};
+    const months=years*12+extra;if(months<1)return {error:'Choose a projection horizon of at least 1 month.'};
+    return {years,extra,months};
+  }
+  function readStocks(horizon){
+    const out=[],errors=[];
+    for(const card of stocksEl.querySelectorAll('.stock-card')){
+      const get=key=>card.querySelector('[data-key="'+key+'"]').value.trim();
+      const name=get('name'),ticker=get('ticker'),rate=Number(get('rate')),initial=Number(get('initial')),recurring=Number(get('recurring')),frequency=get('frequency');
+      if(!name)errors.push('Enter a stock name for every stock.');if(!ticker)errors.push('Enter a ticker or symbol for every stock.');
+      if(get('rate')===''||!Number.isFinite(rate)||rate<=-100)errors.push((name||ticker||'A stock')+': annual return must be a finite number greater than −100%.');
+      if(get('initial')===''||!Number.isFinite(initial)||initial<0)errors.push((name||ticker||'A stock')+': initial investment must be a finite amount of 0 or more.');
+      if(get('recurring')===''||!Number.isFinite(recurring)||recurring<0)errors.push((name||ticker||'A stock')+': recurring contribution must be a finite amount of 0 or more.');
+      let start=1,end=1;
+      if(recurring>0){start=Number(get('start'));end=Number(get('end'));if(!Number.isInteger(start)||start<1||start>horizon)errors.push((name||ticker||'A stock')+': start month must be a whole number within the projection (1–'+horizon+').');if(!Number.isInteger(end)||end<1||end>horizon)errors.push((name||ticker||'A stock')+': final contribution month must be a whole number within the projection (1–'+horizon+').');if(Number.isInteger(start)&&Number.isInteger(end)&&end<start)errors.push((name||ticker||'A stock')+': final contribution month cannot be earlier than the start month.');}
+      if(!frequencyNames[frequency])errors.push((name||ticker||'A stock')+': choose a valid contribution frequency.');
+      out.push({name,ticker,rate,initial,recurring,frequency,start,end});
+    }
+    if(!out.length)errors.push('Add at least one stock to calculate a projection.');
+    return {stocks:out,errors};
+  }
+  const show=(el,msg)=>{el.textContent=msg;el.hidden=!msg};
+  function fmt(value,currency){if(!Number.isFinite(value))return '—';try{return new Intl.NumberFormat(undefined,{style:'currency',currency,maximumFractionDigits:2}).format(value)}catch(e){return currency+' '+value.toFixed(2)}}
+  function pct(value){return Number.isFinite(value)?new Intl.NumberFormat(undefined,{maximumFractionDigits:2,minimumFractionDigits:0}).format(value)+'%':'N/A'}
+  function calc(stocks,months){
+    const portfolio=Array(months+1).fill(0),investedLine=Array(months+1).fill(0),rows=[];let allInvested=0;
+    for(const s of stocks){const factor=Math.pow(1+s.rate/100,1/12);let balance=s.initial,invested=s.initial;const values=[balance];if(!Number.isFinite(balance)||!Number.isFinite(factor))throw Error('One or more assumptions produce values too large to calculate. Try a smaller amount, return, or horizon.');
+      for(let m=1;m<=months;m++){balance*=factor;if(s.recurring>0&&m>=s.start&&m<=s.end){const interval=s.frequency==='monthly'?1:s.frequency==='quarterly'?3:12;if((m-s.start)%interval===0){balance+=s.recurring;invested+=s.recurring;}}if(!Number.isFinite(balance)||!Number.isFinite(invested))throw Error('One or more assumptions produce values too large to calculate. Try a smaller amount, return, or horizon.');values.push(balance);}
+      allInvested+=invested;if(!Number.isFinite(allInvested))throw Error('Total invested is too large to calculate.');
+      for(let m=0;m<=months;m++){portfolio[m]+=values[m];if(!Number.isFinite(portfolio[m]))throw Error('Portfolio value is too large to calculate.');}
+      rows.push({...s,invested,value:balance,gain:balance-invested,roi:invested===0?null:(balance-invested)/invested*100});
+    }
+    let investedSoFar=0;const contribByMonth=Array(months+1).fill(0);for(const s of stocks){contribByMonth[0]+=s.initial;if(s.recurring>0){const interval=s.frequency==='monthly'?1:s.frequency==='quarterly'?3:12;for(let m=s.start;m<=s.end;m++)if((m-s.start)%interval===0)contribByMonth[m]+=s.recurring;}}
+    for(let m=0;m<=months;m++){investedSoFar+=contribByMonth[m];investedLine[m]=investedSoFar;}
+    const checkpoints=[];for(let m=12;m<=months;m+=12)checkpoints.push(m);if(checkpoints[checkpoints.length-1]!==months)checkpoints.push(months);
+    return {portfolio,investedLine,rows,totalValue:portfolio[months],totalInvested:allInvested,totalGain:portfolio[months]-allInvested,totalRoi:allInvested===0?null:(portfolio[months]-allInvested)/allInvested*100,checkpoints};
+  }
+  function drawChart(result,currency){
+    const NS='http://www.w3.org/2000/svg',w=760,h=270,p={l:76,r:18,t:16,b:36},innerW=w-p.l-p.r,innerH=h-p.t-p.b,max=Math.max(1,...result.portfolio,...result.investedLine),svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('role','img');svg.setAttribute('aria-label','Line chart comparing projected portfolio balance with cumulative invested amount over the projection.');
+    const title=document.createElementNS(NS,'title');title.textContent='Projected portfolio balance and cumulative investment';svg.appendChild(title);const desc=document.createElementNS(NS,'desc');desc.textContent='Both lines begin at the initial investment. Portfolio balance compounds monthly, and contributions are added at scheduled month ends.';svg.appendChild(desc);
+    const x=m=>p.l+(m/(result.portfolio.length-1))*innerW,y=v=>p.t+innerH-(v/max)*innerH;
+    for(let i=0;i<=4;i++){const val=max*i/4,yy=y(val),line=document.createElementNS(NS,'line');line.setAttribute('x1',p.l);line.setAttribute('x2',w-p.r);line.setAttribute('y1',yy);line.setAttribute('y2',yy);line.setAttribute('stroke','#e7edf3');svg.appendChild(line);const text=document.createElementNS(NS,'text');text.setAttribute('x',p.l-9);text.setAttribute('y',yy+4);text.setAttribute('text-anchor','end');text.setAttribute('font-size','10');text.setAttribute('fill','#718197');text.textContent=compactMoney(val,currency);svg.appendChild(text);}
+    const n=result.portfolio.length-1;const pathFor=arr=>arr.map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)).join(' ');
+    for(const [arr,color,dash] of [[result.investedLine,'#118477','5 4'],[result.portfolio,'#2473c8','']]){const path=document.createElementNS(NS,'path');path.setAttribute('d',pathFor(arr));path.setAttribute('fill','none');path.setAttribute('stroke',color);path.setAttribute('stroke-width','3');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');if(dash)path.setAttribute('stroke-dasharray',dash);svg.appendChild(path);}
+    const labelMonths=[0,...result.checkpoints.filter(m=>m!==0)];for(const m of labelMonths){const tx=document.createElementNS(NS,'text');tx.setAttribute('x',x(m));tx.setAttribute('y',h-10);tx.setAttribute('text-anchor',m===0?'start':m===n?'end':'middle');tx.setAttribute('font-size','10');tx.setAttribute('fill','#718197');tx.textContent=m===0?'0':(Math.floor(m/12)>0?Math.floor(m/12)+'y':'')+(m%12?(' '+m%12+'m'):'');svg.appendChild(tx);}
+    $('chart').replaceChildren(svg);
+  }
+  function compactMoney(value,currency){try{return new Intl.NumberFormat(undefined,{style:'currency',currency,notation:'compact',maximumFractionDigits:1}).format(value)}catch(e){return currency+' '+value.toPrecision(3)}}
+  function renderTables(result,currency,months){
+    const stockTable=document.createElement('table');stockTable.className='data-table';stockTable.innerHTML='<thead><tr><th scope="col">Stock</th><th scope="col">Invested</th><th scope="col">Value</th><th scope="col">Gain / loss</th><th scope="col">ROI</th></tr></thead>';const tb=document.createElement('tbody');
+    for(const r of result.rows){const tr=document.createElement('tr');for(const [val,cls] of [[r.name+' · '+r.ticker,'stock-name-cell'],[fmt(r.invested,currency),''],[fmt(r.value,currency),''],[fmt(r.gain,currency),r.gain>=0?'gain-positive':'gain-negative'],[r.roi===null?'N/A':pct(r.roi),r.roi===null?'':r.roi>=0?'gain-positive':'gain-negative']]){const td=document.createElement('td');td.textContent=val;if(cls)td.className=cls;tr.appendChild(td)}tb.appendChild(tr)}stockTable.appendChild(tb);$('stockSummary').replaceChildren(stockTable);
+    const annual=document.createElement('table');annual.className='data-table';annual.innerHTML='<thead><tr><th scope="col">Period end</th><th scope="col">Portfolio value</th><th scope="col">Cumulative invested</th><th scope="col">Gain / loss</th></tr></thead>';const ab=document.createElement('tbody');for(const m of result.checkpoints){const tr=document.createElement('tr'),period=m%12===0?(m/12)+' year'+(m===12?'':'s'):'Year '+Math.floor(m/12)+' + '+(m%12)+' month'+(m%12===1?'':'s'),vals=[period,fmt(result.portfolio[m],currency),fmt(result.investedLine[m],currency),fmt(result.portfolio[m]-result.investedLine[m],currency)];vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===3)td.className=result.portfolio[m]-result.investedLine[m]>=0?'gain-positive':'gain-negative';tr.appendChild(td)});ab.appendChild(tr)}annual.appendChild(ab);$('annualSummary').replaceChildren(annual);
+  }
+  function recalculate(){
+    const global=readGlobal();$('horizonLabel').value=global.error?'Check inputs':(global.years?global.years+' year'+(global.years===1?'':'s'):'')+(global.extra?(global.years?' + ':'')+global.extra+' month'+(global.extra===1?'':'s'):'');
+    show($('globalError'),global.error||'');if(global.error){show($('stockError'),'');setPlaceholders();return;}
+    const parsed=readStocks(global.months);const errs=[...new Set(parsed.errors)];show($('stockError'),errs.join(' '));if(errs.length){setPlaceholders();return;}
+    try{const cur=$('currency').value,result=calc(parsed.stocks,global.months);$('totalValue').textContent=fmt(result.totalValue,cur);$('totalInvested').textContent=fmt(result.totalInvested,cur);$('totalGain').textContent=fmt(result.totalGain,cur);$('totalGain').className='metric-value '+(result.totalGain>=0?'gain-positive':'gain-negative');$('totalRoi').textContent=result.totalRoi===null?'N/A':pct(result.totalRoi);$('totalRoi').className='metric-value '+(result.totalRoi===null?'':result.totalRoi>=0?'gain-positive':'gain-negative');$('resultsSub').textContent='Illustrative projection over '+global.months+' month'+(global.months===1?'':'s')+'.';drawChart(result,cur);renderTables(result,cur,global.months);show($('stockError'),'');}
+    catch(error){show($('stockError'),error.message||'Unable to calculate with these inputs.');setPlaceholders();}
+  }
+  function setPlaceholders(){for(const id of ['totalValue','totalInvested','totalGain','totalRoi'])$(id).textContent='—';$('totalGain').className='metric-value';$('totalRoi').className='metric-value';$('stockSummary').replaceChildren();$('annualSummary').replaceChildren();$('chart').replaceChildren();}
+  function reset(){stocksEl.replaceChildren();$('years').value='10';$('extraMonths').value='0';$('currency').value='USD';for(const d of examples)addStock({...d});recalculate();}
+  $('years').addEventListener('input',recalculate);$('extraMonths').addEventListener('input',recalculate);$('currency').addEventListener('change',recalculate);$('addBtn').addEventListener('click',()=>addStock());$('resetBtn').addEventListener('click',reset);$('printBtn').addEventListener('click',()=>window.print());
+  $('csvBtn').addEventListener('click',()=>{const g=readGlobal(),p=g.error?null:readStocks(g.months);if(!g||g.error||!p||p.errors.length){recalculate();return;}try{const r=calc(p.stocks,g.months),cur=$('currency').value,rows=[['Stock','Ticker','Annual effective return (%)','Initial investment','Recurring contribution','Frequency','Contribution start month','Final contribution month','Total invested','Projected ending value','Projected gain/loss','Simple ROI (%)'],...r.rows.map(x=>[x.name,x.ticker,x.rate,x.initial,x.recurring,frequencyNames[x.frequency],x.recurring?x.start:'',x.recurring?x.end:'',x.invested,x.value,x.gain,x.roi===null?'N/A':x.roi]),[],['Portfolio summary'],['Projection months',g.months],['Currency display',cur],['Total invested',r.totalInvested],['Projected ending value',r.totalValue],['Projected gain/loss',r.totalGain],['Simple ROI (%)',r.totalRoi===null?'N/A':r.totalRoi],[],['Annual breakdown'],['Period end','Portfolio value','Cumulative invested','Gain/loss'],...r.checkpoints.map(m=>[m%12===0?(m/12)+' years':'Month '+m,r.portfolio[m],r.investedLine[m],r.portfolio[m]-r.investedLine[m]])];const csv=rows.map(row=>row.map(v=>{let s=String(v??'');if(/^[=+@\-]/.test(s)&&!/^[-]?\d+(\.\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stock-investment-projection.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}catch(e){show($('stockError'),e.message||'CSV export could not be created.');}});
+  reset();
+})();
+</script>
+</body>
+</html>
